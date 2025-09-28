@@ -1,0 +1,78 @@
+MAIN
+#include "Fraction.h"
+
+int main() {
+    Fraction f1;
+    f1.input();
+    cout << "You entered: ";
+    f1.print();
+
+    f1.saveToFile("fraction.txt");
+    cout << "Fraction saved to file." << endl;
+
+    Fraction f2;
+    f2.loadFromFile("fraction.txt");
+    cout << "Fraction loaded from file: ";
+    f2.print();
+
+    return 0;
+}
+
+HEADER
+#pragma once
+#include <iostream>
+#include <fstream>
+using namespace std;
+
+class Fraction {
+private:
+    int numerator;
+    int denominator;
+public:
+    Fraction() {
+        numerator = 0;
+        denominator = 1;
+    }
+
+    Fraction(int n, int d) {
+        numerator = n;
+        if (d == 0) denominator = 1;
+        else denominator = d;
+    }
+
+    void input() {
+        cout << "Enter numerator: ";
+        cin >> numerator;
+        cout << "Enter denominator: ";
+        cin >> denominator;
+        if (denominator == 0) {
+            cout << "Denominator cannot be zero, set to 1" << endl;
+            denominator = 1;
+        }
+    }
+
+    void print() {
+        cout << numerator << "/" << denominator << endl;
+    }
+
+    void saveToFile(string filename) {
+        ofstream file(filename.c_str());
+        if (!file) {
+            cout << "Error opening file for writing" << endl;
+            return;
+        }
+        file << numerator << " " << denominator << endl;
+        file.close();
+    }
+
+    void loadFromFile(string filename) {
+        ifstream file(filename.c_str());
+        if (!file) {
+            cout << "Error opening file for reading" << endl;
+            return;
+        }
+        file >> numerator >> denominator;
+        if (denominator == 0) denominator = 1;
+        file.close();
+    }
+};
